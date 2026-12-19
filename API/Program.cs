@@ -10,10 +10,17 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 {
     opt.UseSqlite(builder.Configuration.GetConnectionString("ActivitiesConnection"));
 });
+builder.Services.AddCors();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
+// Let the React dev server (vite.config.ts port) call this API. Must come before MapControllers.
+app.UseCors(policy => policy
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .WithOrigins("http://localhost:3001", "https://localhost:3001"));
 
 //app.UseAuthorization();
 
