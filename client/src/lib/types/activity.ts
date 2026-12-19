@@ -11,3 +11,9 @@ export type Activity = {
   latitude: number | null // double? in C#
   longitude: number | null
 }
+
+// Matches CreateActivityDTO: no id (the server creates it) and no isCancelled.
+export type CreateActivity = Omit<Activity, 'id' | 'isCancelled'>
+
+// Matches EditActivityDTO: the same shape as Activity.
+export type EditActivity = Activity
