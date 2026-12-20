@@ -1,7 +1,11 @@
 import { Group } from "@mui/icons-material";
 import { AppBar, Box, Button, Container, MenuItem, MenuList, Toolbar, Typography } from "@mui/material";
 
-export default function NavBar() {
+type Props = {
+  openForm: () => void
+}
+
+export default function NavBar({ openForm }: Props) {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar
@@ -12,9 +16,9 @@ export default function NavBar() {
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Toolbar disableGutters sx={{ display: "flex", justifyContent: "space-between" }}>
             <MenuList>
-              <MenuItem sx={{ display: "flex", gap: 1 }}>
+              <MenuItem sx={{ display: "flex", gap: 1, px: 0 }}>
                 <Group fontSize="large" />
                 <Typography variant="h4" sx={{ fontWeight: "bold" }}>
                   Reactivities
@@ -32,7 +36,7 @@ export default function NavBar() {
                 Contact
               </MenuItem>
             </MenuList>
-            <Button size="large" variant="contained" color="warning">Create activity</Button>
+            <Button onClick={openForm} size="large" variant="contained" color="warning">Create activity</Button>
           </Toolbar>
         </Container>
       </AppBar>
